@@ -92,11 +92,6 @@ export default function KleapForm({
 
   console.error("EmailJS error:", error);
 
-  alert(
-    "EmailJS Error:\n\n" +
-    (error instanceof Error ? error.message : JSON.stringify(error))
-  );
-
   setStatus("error");
 
 }
@@ -250,10 +245,10 @@ export default function KleapForm({
           Please try again or email us directly at:
 
           <a
-            href="mailto:paul.chai@drincointernational.com"
+            href="mailto:trading@drincointernational.com"
             className="font-semibold underline"
           >
-            paul.chai@drincointernational.com
+            trading@drincointernational.com
           </a>
 
         </div>

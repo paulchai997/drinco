@@ -33,4 +33,4 @@ Disallow: /
 User-agent: Bytespider
 Disallow: /
 
-Sitemap: https://example.kleap.io/sitemap-index.xml
+Sitemap: https://drincointernational.world/sitemap-index.xml
