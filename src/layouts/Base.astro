@@ -41,20 +41,10 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-// <html lang>/<dir> DEFAULT to the SYSTEM-detected content language via the
-// __KLEAP_LANG__/__KLEAP_DIR__ tokens (substituted at build; ONE value for the
-// whole site, dir="rtl" flips Arabic/Hebrew layout). A MULTILINGUAL page overrides
-// per-locale with the `lang`/`dir` props (the ?? keeps the detected token as the
-// single-language default, so monolingual sites are unchanged). Documented here in the
-// frontmatter (build-only, never shipped) rather than as a comment between
-// <!doctype> and <html> — a JSX comment there makes Astro drop the <html> tag.
-// Real site name + social image are STAMPED BY THE SYSTEM at build (the deployer
-// knows the app's display name + its og-image endpoint) via the
-// __KLEAP_SITENAME__ / __KLEAP_OGIMAGE__ tokens substituted in astro-build-runner
-// — the generator never controls them. The `|| "Site"` / empty fallbacks keep
-// sane values on preview builds where the tokens aren't provided.
-const siteName = "__KLEAP_SITENAME__" || "Site";
-const ogImage = image || "__KLEAP_OGIMAGE__";
+// Site-wide defaults: English (ltr), site name, and a 1200x630 social preview
+// image (public/images/og-image.jpg). A page can override lang/dir/image via props.
+const siteName = "Drinco International Limited";
+const ogImage = new URL(image || "/images/og-image.jpg", Astro.site).href;
 // 🛟 NEVER-EMPTY META (deterministic, single chokepoint for every page). A page
 // that passes an empty description/title would otherwise ship a blank
 // <meta name="description">/og:description or a titleless card — bad for SEO and
@@ -64,7 +54,7 @@ const ogImage = image || "__KLEAP_OGIMAGE__";
 // The token is substituted to "" on preview builds where it isn't provided, so
 // the site-name fallback applies. metaTitle/metaDescription are what every meta
 // tag + the JSON-LD render — so nothing here ever ships empty.
-const siteDescFallback = "__KLEAP_SITEDESC__";
+const siteDescFallback = "";
 const metaTitle = (title ?? "").trim() || siteName;
 const metaDescription =
   (description ?? "").trim() || siteDescFallback.trim() || siteName;
@@ -89,7 +79,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={lang ?? "__KLEAP_LANG__"} dir={dir ?? "__KLEAP_DIR__"}>
+<html lang={lang ?? "en"} dir={dir ?? "ltr"}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -181,7 +171,7 @@ const jsonLd = {
         //     rescue, so fail-OPEN is preserved; an element the page keeps
         //     re-rendering is handed back for good after one retry.
         // Kill-switch for the broadest of the three: ASTRO_FAIL_OPEN_SWEEP=off.
-        var KLEAP_SWEEP_ON = "__KLEAP_FAILOPEN__" !== "off";
+        var KLEAP_SWEEP_ON = true;
         function kleapRelease(el, dur) {
           if (!window.MutationObserver) return;
           var mo = new MutationObserver(function () {
@@ -664,7 +654,6 @@ const jsonLd = {
         Kill-switch: ASTRO_REVEAL_GUARD=off → the build stamps "off" below. */}
     <script is:inline>
       (function () {
-        if ("__KLEAP_REVEALGUARD__" === "off") return;
 (function(){var S='[class*="animate-fade"],[class*="animate-in"],[class*="animate-slide"],[class*="animate-zoom"],[data-reveal]';function skip(el){for(var n=el;n&&n!==document.body;n=n.parentElement){if(n.nodeType!==1)continue;var cs=getComputedStyle(n);if(cs.display==="none"||cs.visibility==="hidden")return true;if(n.getAttribute("aria-hidden")==="true"||n.hasAttribute("hidden")||n.getAttribute("data-state")==="closed"||n.getAttribute("aria-expanded")==="false")return true;}var c=getComputedStyle(el);if(c.position==="absolute"||c.position==="fixed"){var p=el.parentElement;if(p){var ch=p.children;for(var i=0;i<ch.length;i++){var sib=ch[i];if(sib!==el){var sc=getComputedStyle(sib);if((sc.position==="absolute"||sc.position==="fixed")&&parseFloat(sc.opacity)>=0.99)return true;}}}}return false;}function show(el){try{if(skip(el))return;if(window.__kleapShow)window.__kleapShow(el,".5s");}catch(e){}}function run(){var els=[].slice.call(document.querySelectorAll(S));if(!els.length)return;if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"});els.forEach(function(el){io.observe(el);});}setTimeout(function(){var vh=window.innerHeight||800;els.forEach(function(el){if(navigator.webdriver||el.getBoundingClientRect().top<vh)show(el);});},2500);}if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);})();
       })();
     </script>
