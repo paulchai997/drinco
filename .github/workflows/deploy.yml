@@ -4,6 +4,11 @@ on:
   push:
     branches: ["main"]
 
+  # Daily rebuild so the Insights page picks up fresh tea market news.
+  # 03:00 UTC = 06:00 Nairobi time.
+  schedule:
+    - cron: "0 3 * * *"
+
   workflow_dispatch:
 
 permissions:

@@ -1,9 +1,6 @@
-# Crawler policy (Kleap default):
-#  - Classic search engines (Google, Bing) + AI ANSWER engines: ALLOWED, so the
-#    site can be found AND cited in ChatGPT / Perplexity / Claude / Google AI.
-#  - AI TRAINING crawlers: BLOCKED, so the site's content is not used to train
-#    AI models without the owner's consent (reservation under EU 2019/790 art. 4).
-# Edit freely. Deployer rewrites the Sitemap line with the real domain.
+# Crawler policy:
+#  - Search engines and AI answer engines: allowed (so the site can be found and cited).
+#  - AI training crawlers: blocked.
 User-agent: *
 Allow: /
 

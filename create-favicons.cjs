@@ -23,10 +23,6 @@ async function main() {
     .png()
     .toFile(path.join(publicDir, "apple-touch-icon.png"));
 
-  const logoBase64 = fs.readFileSync(logoPath).toString("base64");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${metadata.width} ${metadata.height}"><image width="${metadata.width}" height="${metadata.height}" href="data:image/png;base64,${logoBase64}"/></svg>`;
-
-  fs.writeFileSync(path.join(publicDir, "favicon.svg"), svg);
 
   const manifest = {
     name: "Drinco International Limited",
