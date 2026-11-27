@@ -15,11 +15,11 @@ const pillars = [
 ];
 
 const certifications = [
-  { name: "Tea Board of Kenya", note: "Licensed Exporter", img: "kenya-tea-board.png" },
-  { name: "Kenya Plant Health Inspectorate", note: "Phytosanitary compliance", img: "kephis.png" },
-  { name: "East Africa Tea Trade Association", note: "Member", img: "eatta.png" },
-  { name: "Kenya National Chamber of Commerce and Industry", note: "Member", img: "chamber.png" },
-  { name: "Kenya Bureau of Standards", note: "Compliance", img: "kebs.png" },
+  { name: "Tea Board of Kenya", note: "Licensed Exporter", img: "kenya-tea-board.png", w: 419 },
+  { name: "Kenya Plant Health Inspectorate", note: "Phytosanitary compliance", img: "kephis.png", w: 290 },
+  { name: "East Africa Tea Trade Association", note: "Member", img: "eatta.png", w: 390 },
+  { name: "Kenya National Chamber of Commerce and Industry", note: "Member", img: "chamber.png", w: 210 },
+  { name: "Kenya Bureau of Standards", note: "Compliance", img: "kebs.png", w: 209 },
 ];
 
 // Put logos in /public/images/certifications/ using the file names above.
@@ -34,6 +34,7 @@ const logoBase = `${base}images/certifications/`;
 
  <section class="relative bg-[#0d3329] text-[#f4ecdc] py-24 md:py-32 overflow-hidden">
   <img
+    width="1920" height="1484"
     src={`${base}images/hero-sustainability.webp`}
     alt=""
     aria-hidden="true"
@@ -83,9 +84,9 @@ const logoBase = `${base}images/certifications/`;
           <div class="bg-[#0d3329] p-7">
             <div class="mb-6 h-20 w-full flex items-center justify-center bg-[#f4ecdc] p-3">
               <img
+                width={c.w} height="64"
                 src={`${logoBase}${c.img}`}
                 alt={`${c.name} logo`}
-                height="64"
                 loading="lazy"
                 decoding="async"
                 class="max-h-full max-w-full object-contain"
