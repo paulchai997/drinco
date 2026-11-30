@@ -1,7 +1,6 @@
 // Drinco International website - custom domain configuration.
 
 import { defineConfig } from "astro/config";
-import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
@@ -14,10 +13,7 @@ export default defineConfig({
   output: "static",
   compressHTML: true,
 
-  integrations: [
-    react(),
-    sitemap(),
-  ],
+  integrations: [sitemap()],
 
   vite: {
     plugins: [tailwindcss()],
@@ -26,13 +22,6 @@ export default defineConfig({
       alias: {
         "@": fileURLToPath(new URL("./src", import.meta.url)),
       },
-
-      dedupe: [
-        "react",
-        "react-dom",
-        "react-dom/client",
-        "react/jsx-runtime",
-      ],
     },
   },
 });

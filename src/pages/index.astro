@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import KleapForm from "@/components/KleapForm";
+import EnquiryForm from "@/components/EnquiryForm.astro";
 
 const base = import.meta.env.BASE_URL;
 
@@ -538,8 +538,7 @@ const compliance = [
       </div>
 
       <div>
-        <KleapForm
-          client:load
+        <EnquiryForm
           formId="inquiry"
           title="Send an Inquiry"
           fields={[
