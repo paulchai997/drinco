@@ -105,6 +105,35 @@ const jsonLd = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
+    {/* GoatCounter analytics (cookie-free). Dashboard: https://drinco.goatcounter.com
+         The site uses client-side navigation, so pages are counted on every
+         astro:page-load instead of only on the first full load. */}
+    <script is:inline>
+      (function () {
+        if (window.__gcInit) return;
+        window.__gcInit = true;
+        // endpoint is set here too: page swaps remove the script tag that carries it.
+        window.goatcounter = {
+          no_onload: true,
+          endpoint: "https://drinco.goatcounter.com/count",
+        };
+        var lastPath = null;
+        function count() {
+          var path = location.pathname + location.search;
+          if (!window.goatcounter.count || path === lastPath) return;
+          lastPath = path;
+          window.goatcounter.count({ path: path });
+        }
+        document.addEventListener("astro:page-load", count);
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://gc.zgo.at/count.js";
+        s.setAttribute("data-goatcounter", "https://drinco.goatcounter.com/count");
+        s.onload = count;
+        document.head.appendChild(s);
+      })();
+    </script>
+
     {/* Seamless cross-page transitions (Astro View Transitions). Navigations
          between pages cross-fade instead of a hard reload. Motion scripts must
          init on the `astro:page-load` event (the fancy-web block does) so they
