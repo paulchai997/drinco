@@ -35,7 +35,7 @@ const inputClass =
   "rounded-lg border border-border bg-background px-3 py-2 text-foreground outline-none focus:border-primary";
 ---
 
-<div data-enquiry-form class={className}>
+<div data-enquiry-form data-form-id={formId} class={className}>
   <form class="flex max-w-md flex-col gap-4" data-submit-text={submitText}>
     {title && <h3 class="text-xl font-semibold">{title}</h3>}
     {description && <p class="text-sm text-muted-foreground">{description}</p>}
@@ -44,7 +44,7 @@ const inputClass =
       const id = `kf_${formId}_${field.name}`;
       return (
         <div class="flex flex-col gap-1.5">
-          <label for={id} class="text-sm font-medium text-green-600">
+          <label for={id} class="text-sm font-medium text-green-800">
             {field.label}
             {field.required && <span class="text-red-500"> *</span>}
           </label>
@@ -71,8 +71,15 @@ const inputClass =
       );
     })}
 
+    {/* Honeypot: hidden from people, but spam bots fill it in. */}
+    <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+      <label for={`kf_${formId}_website`}>Leave this field empty</label>
+      <input id={`kf_${formId}_website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
     <div
       data-error
+      role="alert"
       hidden
       class="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
     >
@@ -92,6 +99,7 @@ const inputClass =
 
   <div
     data-success
+    role="status"
     hidden
     class="rounded-xl border border-green-200 bg-green-50 p-6 text-green-800"
   >
@@ -142,8 +150,18 @@ const inputClass =
         const params: Record<string, string> = {};
         for (const key of FIELDS) params[key] = String(data.get(key) ?? "");
 
+        // A filled honeypot means a bot: show success but send nothing.
+        const isBot = String(data.get("website") ?? "").trim() !== "";
+
         try {
-          await emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY });
+          if (!isBot) {
+            await emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY });
+            (window as any).goatcounter?.count?.({
+              path: "enquiry-sent-" + (root.dataset.formId || "form"),
+              title: "Enquiry sent",
+              event: true,
+            });
+          }
           form.reset();
           form.hidden = true;
           successBox.hidden = false;
