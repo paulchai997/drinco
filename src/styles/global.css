@@ -475,3 +475,102 @@
   --blur-lg: 16px;
   --blur-xl: 24px;
 }
+
+/* Buttons: one shared look so every call-to-action reads as clickable —
+   a visible border, slightly rounded corners, a lift on hover, a press on
+   click and a clear keyboard focus ring. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    border: 1.5px solid transparent;
+    border-radius: 6px;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -8px rgb(0 0 0 / 0.45);
+  }
+  .btn:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  }
+  .btn:focus-visible {
+    outline: 2px solid #b9a48a;
+    outline-offset: 3px;
+  }
+  .btn svg {
+    transition: transform 0.2s ease;
+  }
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Gold: main action on dark and light sections. */
+  .btn-gold {
+    background-color: #b9a48a;
+    border-color: #8c7558;
+    color: #0d3329;
+  }
+  .btn-gold:hover {
+    background-color: #d4b896;
+    border-color: #9c8466;
+  }
+
+  /* Dark green: main action on light sections. */
+  .btn-dark {
+    background-color: #0d3329;
+    border-color: #0d3329;
+    color: #f4ecdc;
+  }
+  .btn-dark:hover {
+    background-color: #1a4a3d;
+    border-color: #b9a48a;
+  }
+
+  /* Outline: second action on dark sections and photos. */
+  .btn-outline-light {
+    background-color: rgb(244 236 220 / 0.06);
+    border-color: rgb(244 236 220 / 0.75);
+    color: #f4ecdc;
+  }
+  .btn-outline-light:hover {
+    background-color: rgb(244 236 220 / 0.16);
+    border-color: #f4ecdc;
+  }
+
+  .btn-sm {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .btn svg {
+      transition: none;
+    }
+    .btn:hover,
+    .btn:hover svg {
+      transform: none;
+    }
+  }
+}
