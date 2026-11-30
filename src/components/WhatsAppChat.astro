@@ -1,29 +1,42 @@
-
 ---
 const whatsappNumber = "254728841558";
 const message = "Hello Drinco International, I would like to enquire about your tea products and export services.";
 const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+// WhatsApp glyph from Simple Icons (CC0).
+const waPath =
+  "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z";
 ---
 
-<div class="tea-chat" id="tea-chat">
-  <section class="tea-chat__welcome" id="tea-chat-welcome" aria-label="Welcome message">
+<div class="tea-chat" id="tea-chat" data-office-hours="closed">
+  <section class="tea-chat__welcome" id="tea-chat-welcome" aria-label="Welcome message" hidden>
     <div class="tea-chat__header">
       <div class="tea-chat__brand-icon">
         <img src="/images/logo.png" alt="Drinco International logo" width="229" height="143" />
       </div>
       <div class="tea-chat__identity">
         <strong>Drinco International Limited</strong>
-        <span><i></i> Tea enquiries</span>
+        <span>
+          <i aria-hidden="true"></i>
+          <em class="tea-chat__status-open">Online now · tea enquiries</em>
+          <em class="tea-chat__status-closed">We reply on the next working day</em>
+        </span>
       </div>
       <button type="button" class="tea-chat__close" data-close-welcome aria-label="Close welcome message">×</button>
     </div>
 
     <p>Hi there! Need quality tea for your business? We're here to help with sourcing and export enquiries.</p>
 
-    <a class="tea-chat__welcome-link" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+    <a
+      class="tea-chat__welcome-link"
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-wa-track="popup"
+    >
       Chat with us on WhatsApp
       <span aria-hidden="true">↗</span>
     </a>
+    <p class="tea-chat__hours">Office hours: Mon–Fri, 08:00–17:00 EAT</p>
     <span class="tea-chat__tail" aria-hidden="true"></span>
   </section>
 
@@ -34,11 +47,9 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(m
     rel="noopener noreferrer"
     aria-label="Chat with Drinco International on WhatsApp"
     title="Chat with us on WhatsApp"
+    data-wa-track="button"
   >
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"
-        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={waPath} /></svg>
     <span class="tea-chat__online" aria-hidden="true"></span>
   </a>
 </div>
@@ -46,8 +57,8 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(m
 <style>
   .tea-chat {
     --chat-green: #0d3329;
-    --chat-accent: #7b963c;
-    --chat-beige: #f4ecdc;
+    --wa-green: #25d366;
+    --wa-green-dark: #1da851;
     position: fixed;
     right: max(22px, env(safe-area-inset-right));
     bottom: max(22px, env(safe-area-inset-bottom));
@@ -58,9 +69,9 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(m
   .tea-chat__welcome {
     position: absolute;
     right: 0;
-    bottom: 96px;
+    bottom: 90px;
     width: min(300px, calc(100vw - 40px));
-    padding: 17px 16px 16px;
+    padding: 17px 16px 14px;
     color: #26342e;
     background: #fff;
     border: 1px solid rgba(13, 51, 41, 0.08);
@@ -81,22 +92,22 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(m
   }
 
   .tea-chat__brand-icon {
-  display: grid;
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  overflow: hidden;
-  background: #f4ecdc;
-  border-radius: 50%;
-}
+    display: grid;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    overflow: hidden;
+    background: #f4ecdc;
+    border-radius: 50%;
+  }
 
-.tea-chat__brand-icon img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
+  .tea-chat__brand-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
 
   .tea-chat__identity {
     display: grid;
@@ -118,37 +129,62 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(m
     font-size: 11px;
   }
 
-  .tea-chat__identity i,
-  .tea-chat__online {
+  .tea-chat__identity em {
+    font-style: normal;
+  }
+
+  .tea-chat__identity i {
     display: block;
+    flex: 0 0 7px;
     width: 7px;
     height: 7px;
-    background: #22c55e;
+    background: #9ca3af;
     border-radius: 50%;
   }
+
+  /* Online status: green dot and "Online now" only during office hours. */
+  .tea-chat__status-open { display: none; }
+  .tea-chat[data-office-hours="open"] .tea-chat__status-open { display: inline; }
+  .tea-chat[data-office-hours="open"] .tea-chat__status-closed { display: none; }
+  .tea-chat[data-office-hours="open"] .tea-chat__identity i { background: #22c55e; }
 
   .tea-chat__close {
     position: absolute;
-    top: -10px;
-    right: -10px;
+    top: -12px;
+    right: -12px;
     display: grid;
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     place-items: center;
     color: #fff;
-    background: #9ca3af;
+    background: #6b7280;
     border: 2px solid #fff;
     border-radius: 50%;
     cursor: pointer;
-    font-size: 21px;
+    font-size: 22px;
     line-height: 1;
   }
 
-  .tea-chat__welcome p {
+  /* Enlarge the tap area to 48px without changing the look. */
+  .tea-chat__close::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+
+  .tea-chat__welcome > p {
     margin: 12px 0 14px;
     color: #435047;
     font-size: 13px;
     line-height: 1.6;
+  }
+
+  .tea-chat__welcome > p.tea-chat__hours {
+    margin: 10px 0 0;
+    color: #66736b;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: center;
   }
 
   .tea-chat__welcome-link {
@@ -158,7 +194,7 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(m
     gap: 10px;
     padding: 11px 12px;
     color: var(--chat-green);
-    background: #edf3e8;
+    background: #e7f8ee;
     border-radius: 10px;
     font-size: 12px;
     font-weight: 600;
@@ -166,7 +202,7 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(m
   }
 
   .tea-chat__welcome-link:hover {
-    background: #e1ecd8;
+    background: #d4f2e0;
   }
 
   .tea-chat__tail {
@@ -184,38 +220,44 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(m
   .tea-chat__launcher {
     position: relative;
     display: grid;
-    width: 64px;
-    height: 64px;
+    width: 62px;
+    height: 62px;
     margin-left: auto;
     place-items: center;
     color: #fff;
-    background: linear-gradient(140deg, #0d6b3b 10%, #246c38 52%, #8b9b38 100%);
+    background: var(--wa-green);
     border: 0;
     border-radius: 50%;
-    box-shadow: 0 0 0 10px rgba(73, 126, 76, 0.12),
-                0 8px 24px rgba(13, 51, 41, 0.2);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 8px 24px rgba(13, 51, 41, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     text-decoration: none;
   }
 
   .tea-chat__launcher:hover {
+    background: var(--wa-green-dark);
     transform: translateY(-3px);
-    box-shadow: 0 0 0 12px rgba(73, 126, 76, 0.13),
-                0 10px 28px rgba(13, 51, 41, 0.25);
+    box-shadow: 0 10px 28px rgba(13, 51, 41, 0.3);
   }
 
   .tea-chat__launcher svg {
-    width: 29px;
-    height: 29px;
+    width: 32px;
+    height: 32px;
   }
 
   .tea-chat__online {
+    display: none;
     position: absolute;
-    top: -1px;
-    right: -1px;
-    width: 13px;
-    height: 13px;
+    top: 1px;
+    right: 1px;
+    width: 14px;
+    height: 14px;
+    background: #22c55e;
     border: 2px solid #fff;
+    border-radius: 50%;
+  }
+
+  .tea-chat[data-office-hours="open"] .tea-chat__online {
+    display: block;
   }
 
   @keyframes tea-chat-enter {
@@ -230,13 +272,18 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(m
     }
 
     .tea-chat__welcome {
-      bottom: 88px;
+      bottom: 82px;
       width: min(280px, calc(100vw - 36px));
     }
 
     .tea-chat__launcher {
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
+    }
+
+    .tea-chat__launcher svg {
+      width: 30px;
+      height: 30px;
     }
   }
 
@@ -252,27 +299,109 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(m
 </style>
 
 <script>
-  function initialiseWhatsAppChat() {
-    document.querySelectorAll("[data-close-welcome]").forEach((button) => {
-      if (button.dataset.initialised === "true") return;
+  // Welcome popup timing:
+  //  - Desktop: opens after a few seconds.
+  //  - Phones: opens only once the visitor has scrolled past the first screen,
+  //    so it never covers the opening text.
+  //  - Once closed, it stays closed for the rest of the visit (sessionStorage).
+  const DISMISS_KEY = "drinco-wa-popup-dismissed";
+  const DESKTOP_DELAY_MS = 6000;
+  const MOBILE_QUERY = "(max-width: 767px)";
 
-      button.dataset.initialised = "true";
+  let cleanup: (() => void) | null = null;
 
-      button.addEventListener("click", (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-
-        const widget = button.closest(".tea-chat");
-        const welcome = widget?.querySelector(".tea-chat__welcome");
-
-        if (welcome) {
-          welcome.style.display = "none";
-        }
-      });
-    });
+  function isDismissed(): boolean {
+    try {
+      return sessionStorage.getItem(DISMISS_KEY) === "1";
+    } catch {
+      return false;
+    }
   }
 
-  initialiseWhatsAppChat();
+  function rememberDismissed() {
+    try {
+      sessionStorage.setItem(DISMISS_KEY, "1");
+    } catch {
+      /* storage unavailable: popup just closes for this page */
+    }
+  }
 
-  document.addEventListener("astro:page-load", initialiseWhatsAppChat);
+  // Mon–Fri 08:00–17:00 in Nairobi (EAT), regardless of the visitor's time zone.
+  function isOfficeOpen(now = new Date()): boolean {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Africa/Nairobi",
+      weekday: "short",
+      hour: "2-digit",
+      hour12: false,
+    }).formatToParts(now);
+    const weekday = parts.find((p) => p.type === "weekday")?.value ?? "";
+    const hour = Number(parts.find((p) => p.type === "hour")?.value ?? "0");
+    return !["Sat", "Sun"].includes(weekday) && hour >= 8 && hour < 17;
+  }
+
+  function trackClick(source: string) {
+    const gc = (window as any).goatcounter;
+    if (!gc || typeof gc.count !== "function") return;
+    gc.count({ path: "whatsapp-click-" + source, title: "WhatsApp click (" + source + ")", event: true });
+  }
+
+  function setup() {
+    cleanup?.();
+    cleanup = null;
+
+    const widget = document.getElementById("tea-chat");
+    const welcome = document.getElementById("tea-chat-welcome");
+    if (!widget || !welcome) return;
+
+    widget.dataset.officeHours = isOfficeOpen() ? "open" : "closed";
+
+    widget.querySelectorAll<HTMLAnchorElement>("[data-wa-track]").forEach((link) => {
+      if (link.dataset.trackReady) return;
+      link.dataset.trackReady = "true";
+      link.addEventListener("click", () => trackClick(link.dataset.waTrack || "unknown"));
+    });
+
+    const closeButton = welcome.querySelector<HTMLButtonElement>("[data-close-welcome]");
+    if (closeButton && !closeButton.dataset.ready) {
+      closeButton.dataset.ready = "true";
+      closeButton.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        welcome.hidden = true;
+        rememberDismissed();
+        cleanup?.();
+      });
+    }
+
+    if (isDismissed()) {
+      welcome.hidden = true;
+      return;
+    }
+
+    const show = () => {
+      if (!isDismissed()) welcome.hidden = false;
+      cleanup?.();
+    };
+
+    if (window.matchMedia(MOBILE_QUERY).matches) {
+      const onScroll = () => {
+        if (window.scrollY > window.innerHeight * 0.9) show();
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      cleanup = () => window.removeEventListener("scroll", onScroll);
+      onScroll();
+    } else {
+      const timer = window.setTimeout(show, DESKTOP_DELAY_MS);
+      cleanup = () => window.clearTimeout(timer);
+    }
+  }
+
+  // The site uses client-side navigation: re-run on every page, and stop any
+  // pending timer or scroll listener before the page is swapped.
+  document.addEventListener("astro:page-load", setup);
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = null;
+  });
+  setup();
 </script>
