@@ -107,9 +107,9 @@ const estates = [
           Kenyan CTC (Crush, Tear and Curl) black tea is processed into small granules suited to producing a strong cup with good colour and brisk flavour. Drinco supplies CTC grades for tea packers, wholesalers, distributors and other commercial buyers, subject to availability and customer specifications.
         </p>
       </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#0d3329]/10 border border-[#0d3329]/10">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {ctcGrades.map((g) => (
-          <div class="zoom-on-hover bg-[#f4ecdc]">
+          <div class="tea-card zoom-on-hover bg-[#f4ecdc]">
             <div class="relative aspect-[4/3] overflow-hidden bg-[#e6dcc6]">
               <span class="absolute inset-0 flex items-center justify-center text-[#b9a48a] text-5xl" style="font-family:'DM Serif Display',serif;" aria-hidden="true">{g.code}</span>
               <img
@@ -146,9 +146,9 @@ const estates = [
           Explore Kenyan Orthodox black tea, including whole-leaf and broken-leaf grades with varied appearances, aromas and cup characteristics. We welcome enquiries from importers, specialty tea businesses, wholesalers and packers seeking particular grades, quantities and quality specifications.
         </p>
       </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#0d3329]/10 border border-[#0d3329]/10">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {orthodoxGrades.map((g) => (
-          <div class="zoom-on-hover bg-white">
+          <div class="tea-card zoom-on-hover bg-white">
             <div class="relative aspect-[4/3] overflow-hidden bg-[#f1ead9]">
               <span class="absolute inset-0 flex items-center justify-center px-4 text-center text-[#b9a48a] text-3xl" style="font-family:'DM Serif Display',serif;" aria-hidden="true">{g.code}</span>
               <img
@@ -196,10 +196,10 @@ const estates = [
       </div>
 
       
-<div class="grid lg:grid-cols-3 gap-px bg-[#0d3329]/10 border border-[#0d3329]/10">
+<div class="grid lg:grid-cols-3 gap-6">
 
   <!-- Green Tea Product Card: 1 column -->
-  <div class="zoom-on-hover bg-[#f4ecdc]">
+  <div class="tea-card zoom-on-hover bg-[#f4ecdc]">
     <div class="relative aspect-[4/3] overflow-hidden bg-[#e6dcc6]">
       <img
         width="960" height="1280"
@@ -229,7 +229,7 @@ const estates = [
   </div>
 
   <!-- Brewed Green Tea Image: spans 2 columns -->
-  <div class="zoom-on-hover lg:col-span-2 relative min-h-[320px] lg:min-h-0 overflow-hidden bg-[#e6dcc6]">
+  <div class="tea-card zoom-on-hover lg:col-span-2 relative min-h-[320px] lg:min-h-0 overflow-hidden bg-[#e6dcc6]">
     <img
       width="577" height="433"
       src={`${imgBase}brewed-green-tea.jpg`}

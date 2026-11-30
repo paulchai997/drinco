@@ -698,3 +698,28 @@
     }
   }
 }
+
+/* Tea cards (Our Tea): rounded card with a gold edge, soft shadow and a lift on hover. */
+@layer components {
+  .tea-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid rgb(185 164 138 / 0.55);
+    box-shadow: 0 14px 30px -20px rgb(13 51 41 / 0.55);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease,
+      border-color 0.3s ease;
+  }
+  .tea-card:hover {
+    transform: translateY(-4px);
+    border-color: #b9a48a;
+    box-shadow: 0 22px 40px -22px rgb(13 51 41 / 0.7);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tea-card:hover {
+      transform: none;
+    }
+  }
+}
