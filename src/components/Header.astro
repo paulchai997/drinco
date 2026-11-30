@@ -88,25 +88,125 @@ const normalizePath = (path: string) => path.replace(/\/$/, "") || "/";
 
     <!-- Mobile Menu Button -->
     <button
-      class="lg:hidden text-[#f4ecdc] p-2"
-      aria-label="Menu"
+      type="button"
+      class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-md border border-[#b9a48a]/50 text-[#f4ecdc] hover:bg-[#f4ecdc]/10 transition-colors"
+      aria-label="Open menu"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      data-menu-open
     >
-      <svg
-        width="26"
-        height="26"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-      >
-        <line x1="3" y1="6" x2="21" y2="6"/>
-        <line x1="3" y1="12" x2="21" y2="12"/>
-        <line x1="3" y1="18" x2="21" y2="18"/>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
       </svg>
     </button>
 
   </div>
 </header>
 
+<!-- Mobile menu (kept outside <header>: its backdrop blur would trap a fixed panel) -->
+<div id="mobile-menu" class="mobile-menu lg:hidden" data-mobile-menu hidden>
+  <div class="mobile-menu__backdrop" data-menu-close></div>
+
+  <nav class="mobile-menu__panel" aria-label="Main menu">
+    <div class="flex items-center justify-between px-6 h-20 border-b border-[#b9a48a]/20">
+      <span class="flex flex-col leading-tight text-[#f4ecdc]">
+        <span class="text-lg" style="font-family:'DM Serif Display',serif;">Drinco International</span>
+        <span class="text-[10px] uppercase tracking-[0.2em] text-[#b9a48a]">Kenyan Tea Exporter</span>
+      </span>
+      <button
+        type="button"
+        class="inline-flex items-center justify-center w-11 h-11 rounded-md border border-[#b9a48a]/50 text-[#f4ecdc] hover:bg-[#f4ecdc]/10 transition-colors"
+        aria-label="Close menu"
+        data-menu-close
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <ul class="flex-1 overflow-y-auto px-6 py-4">
+      {nav.map((item, i) => {
+        const isActive =
+          normalizePath(current) === normalizePath(new URL(item.href, Astro.url).pathname);
+        return (
+          <li>
+            <a
+              href={item.href}
+              class:list={["mobile-menu__link", { "is-active": isActive }]}
+              aria-current={isActive ? "page" : undefined}
+            >
+              <span class="mobile-menu__num">0{i + 1}</span>
+              <span class="flex-1">{item.label}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 6l6 6-6 6"/>
+              </svg>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+
+    <div class="px-6 pt-5 pb-8 border-t border-[#b9a48a]/20 space-y-4">
+      <a href={`${base}contact/`} class="btn btn-gold w-full">
+        Get in Touch
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+      <div class="flex flex-col gap-2 text-sm text-[#f4ecdc]/75">
+        <a href="mailto:trading@drincointernational.com" class="hover:text-[#b9a48a] transition-colors">trading@drincointernational.com</a>
+        <a href="https://wa.me/254728841558" target="_blank" rel="noopener" class="hover:text-[#b9a48a] transition-colors">WhatsApp +254 728 841 558</a>
+      </div>
+    </div>
+  </nav>
+</div>
+
 <div class="h-20"></div>
+
+<script>
+  function setupMobileMenu() {
+    const menu = document.querySelector<HTMLElement>("[data-mobile-menu]");
+    const opener = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+    if (!menu || !opener || menu.dataset.ready) return;
+    menu.dataset.ready = "true";
+
+    const close = () => {
+      if (menu.hidden) return;
+      menu.classList.remove("is-open");
+      opener.setAttribute("aria-expanded", "false");
+      document.documentElement.style.overflow = "";
+      setTimeout(() => {
+        if (!menu.classList.contains("is-open")) menu.hidden = true;
+      }, 300);
+    };
+    const open = () => {
+      menu.hidden = false;
+      // Force a layout first so the slide-in transition runs.
+      void menu.offsetWidth;
+      menu.classList.add("is-open");
+      opener.setAttribute("aria-expanded", "true");
+      document.documentElement.style.overflow = "hidden";
+      menu.querySelector<HTMLElement>("[data-menu-close]:not(.mobile-menu__backdrop)")?.focus();
+    };
+
+    opener.addEventListener("click", open);
+    menu.querySelectorAll("[data-menu-close]").forEach((el) => el.addEventListener("click", close));
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") close();
+    });
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => {
+      if (e.matches) close();
+    });
+  }
+
+  document.addEventListener("astro:page-load", setupMobileMenu);
+  // The header is swapped on each navigation, so make sure scrolling is unlocked.
+  document.addEventListener("astro:before-swap", () => {
+    document.documentElement.style.overflow = "";
+  });
+  setupMobileMenu();
+</script>

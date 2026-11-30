@@ -574,3 +574,127 @@
     }
   }
 }
+
+/* Mobile menu: dark green drawer that slides in from the right. */
+@layer components {
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 10000; /* above the WhatsApp bubble */
+  }
+  .mobile-menu[hidden] {
+    display: none;
+  }
+  .mobile-menu__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgb(6 26 21 / 0.6);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .mobile-menu__panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    width: min(86%, 360px);
+    background:
+      radial-gradient(120% 60% at 100% 0%, rgb(185 164 138 / 0.14), transparent 60%),
+      #0d3329;
+    border-left: 1px solid rgb(185 164 138 / 0.35);
+    box-shadow: -16px 0 40px rgb(0 0 0 / 0.35);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .mobile-menu.is-open .mobile-menu__backdrop {
+    opacity: 1;
+  }
+  .mobile-menu.is-open .mobile-menu__panel {
+    transform: translateX(0);
+  }
+  .mobile-menu__link {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1rem 0.75rem;
+    border-bottom: 1px solid rgb(185 164 138 / 0.15);
+    border-left: 2px solid transparent;
+    color: #f4ecdc;
+    font-family: "DM Serif Display", serif;
+    font-size: 1.25rem;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .mobile-menu__link svg {
+    color: rgb(185 164 138 / 0.7);
+    transition: transform 0.2s ease;
+  }
+  .mobile-menu__link:hover,
+  .mobile-menu__link:focus-visible {
+    background-color: rgb(244 236 220 / 0.06);
+    color: #d4b896;
+  }
+  .mobile-menu__link:hover svg {
+    transform: translateX(3px);
+  }
+  .mobile-menu__link.is-active {
+    color: #d4b896;
+    background-color: rgb(185 164 138 / 0.1);
+    border-left-color: #b9a48a;
+  }
+  .mobile-menu__num {
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: #b9a48a;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu__panel,
+    .mobile-menu__backdrop {
+      transition: none;
+    }
+  }
+}
+
+/* Photos: rounded frame, soft shadow, thin gold edge and a slow zoom on hover. */
+@layer components {
+  .photo-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    isolation: isolate;
+    box-shadow: 0 22px 44px -24px rgb(13 51 41 / 0.6);
+  }
+  .photo-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(185 164 138 / 0.5);
+    pointer-events: none;
+  }
+  .photo-frame img,
+  .zoom-on-hover img {
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .photo-frame:hover img {
+    transform: scale(1.04);
+  }
+  .zoom-on-hover:hover img {
+    transform: scale(1.06);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo-frame:hover img,
+    .zoom-on-hover:hover img {
+      transform: none;
+    }
+  }
+}
