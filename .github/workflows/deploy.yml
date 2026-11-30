@@ -91,3 +91,19 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # GitHub switches off scheduled runs after 60 days without commits.
+  # Re-enabling the workflow on each daily run resets that timer,
+  # so the daily rebuild keeps going even when the site isn't edited.
+  keepalive:
+    name: Keep daily rebuild enabled
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+
+    steps:
+      - name: Re-enable this workflow
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/deploy.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
