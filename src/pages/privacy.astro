@@ -1,0 +1,119 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+const base = import.meta.env.BASE_URL;
+const updated = "2 December 2026";
+
+const sections = [
+  {
+    title: "Who we are",
+    body: [
+      "Drinco International Limited (\"Drinco\", \"we\", \"us\") is a tea exporter based at Olemonana House, 1st Floor, Moi Avenue, Mombasa, Kenya. We are the data controller for the personal data described in this policy.",
+      "We handle personal data in line with the Kenya Data Protection Act, 2019 and, where it applies to buyers in the European Union or United Kingdom, the GDPR.",
+    ],
+  },
+  {
+    title: "What we collect",
+    body: [
+      "Enquiry form: your name, company, email address, phone or WhatsApp number, destination country, tea grade, quantity, preferred trade terms and your message.",
+      "Email, phone and WhatsApp: whatever you choose to share when you contact us directly.",
+      "Website visits: we count page views with GoatCounter, which does not use cookies and does not collect personal data such as your name or a tracking ID. Like every website, our hosting provider briefly processes your IP address to deliver the pages.",
+    ],
+  },
+  {
+    title: "Why we use it",
+    body: [
+      "To reply to your enquiry, prepare quotations and samples, and carry out any order you place with us. Our legal basis is taking steps at your request before entering a contract, and performing that contract.",
+      "To keep business records required by law, such as tax and export documentation.",
+      "To understand which pages are useful, using the cookie-free visit counts described above.",
+      "We do not sell your data, and we do not send marketing emails unless you ask us to.",
+    ],
+  },
+  {
+    title: "Who receives it",
+    body: [
+      "EmailJS, which delivers enquiry-form messages to our inbox, and our email hosting provider.",
+      "WhatsApp (Meta), if you choose to message us there.",
+      "Shipping, inspection, banking and government bodies only where needed to complete an order you have placed, for example for export permits and documentation.",
+      "Some of these providers process data outside Kenya. Where that happens, we rely on providers that protect personal data to a standard consistent with the Data Protection Act.",
+    ],
+  },
+  {
+    title: "How long we keep it",
+    body: [
+      "Enquiries that do not lead to an order are kept for up to two years after our last contact, then deleted.",
+      "Records linked to orders are kept for as long as Kenyan tax and trade law requires.",
+    ],
+  },
+  {
+    title: "Your rights",
+    body: [
+      "You can ask to see the personal data we hold about you, correct it, delete it, or object to how we use it. Email trading@drincointernational.com and we will respond within the time the law allows.",
+      "If you are not satisfied with our response, you can complain to the Office of the Data Protection Commissioner (odpc.go.ke).",
+    ],
+  },
+  {
+    title: "Third-party services on this site",
+    body: [
+      "Our pages load fonts from Google Fonts and a small scrolling script from jsDelivr. These services receive your IP address when your browser requests the files. Links to news articles and to WhatsApp take you to other websites with their own privacy policies.",
+    ],
+  },
+  {
+    title: "Changes to this policy",
+    body: [
+      "We may update this policy from time to time. The date at the top shows when it was last changed.",
+    ],
+  },
+];
+---
+
+<Base
+  title="Privacy Policy — Drinco International"
+  description="How Drinco International Limited collects, uses and protects personal data from website visitors and tea buyers."
+>
+  <Header />
+
+  <main class="bg-[#f4ecdc] py-20 md:py-28">
+    <div class="max-w-3xl mx-auto px-5 lg:px-8">
+      <p class="text-xs uppercase tracking-[0.25em] text-[#8c7558] mb-4">Legal</p>
+      <h1
+        class="text-4xl md:text-5xl text-[#0d3329] leading-tight mb-4"
+        style="font-family:'DM Serif Display',serif;font-weight:400;"
+      >
+        Privacy Policy
+      </h1>
+      <p class="text-sm text-[#3d3d3d] mb-12">Last updated: {updated}</p>
+
+      <div class="space-y-10">
+        {sections.map((s) => (
+          <section>
+            <h2
+              class="text-2xl text-[#0d3329] mb-4"
+              style="font-family:'DM Serif Display',serif;font-weight:400;"
+            >
+              {s.title}
+            </h2>
+            <div class="space-y-3 text-[#3d3d3d] leading-relaxed">
+              {s.body.map((p) => <p>{p}</p>)}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <div class="mt-14 rounded-lg border border-[#b9a48a]/60 bg-white p-6 text-[#3d3d3d]">
+        <p class="font-semibold text-[#0d3329] mb-1">Questions about your data?</p>
+        <p class="text-sm">
+          Email
+          <a href="mailto:trading@drincointernational.com" class="font-semibold text-[#0d3329] underline">trading@drincointernational.com</a>
+          or write to us at Olemonana House, 1st Floor, Moi Avenue, Mombasa, Kenya.
+        </p>
+      </div>
+
+      <a href={`${base}contact/`} class="btn btn-dark mt-10">Back to Contact</a>
+    </div>
+  </main>
+
+  <Footer />
+</Base>
